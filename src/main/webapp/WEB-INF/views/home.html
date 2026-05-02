@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu Parking</title>
+    <link rel="stylesheet" th:href="@{/resources/css/style.css(v=${resourceVersion})}">
+</head>
+<body class="page-home">
+<main class="layout">
+    <section class="hero">
+        <div class="hero-copy">
+            <img class="logo" th:src="@{/resources/images/logo.svg(v=${resourceVersion})}" alt="Logo Jeu Parking">
+            <p class="eyebrow">Jeu Parking</p>
+            <h1>Jeu Parking</h1>
+            <p class="lead">Libere la voiture rouge.</p>
+            <div class="pill-row">
+                <span class="pill">Niveaux</span>
+                <span class="pill">Sauvegardes</span>
+                <span class="pill">Progression</span>
+            </div>
+        </div>
+        <div class="hero-card">
+            <h2>Tableau de bord</h2>
+            <p>Choisis une difficulte.</p>
+            <p>Lance ou reprends une partie.</p>
+        </div>
+    </section>
+
+    <div class="message error" th:if="${errorMessage}" th:text="${errorMessage}">Erreur</div>
+    <div class="message success" th:if="${successMessage}" th:text="${successMessage}">Succes</div>
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Joueur et nouvelle partie</h2>
+                <p>Ton profil et tes niveaux.</p>
+            </div>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="secondary compact-button">Se deconnecter</button>
+            </form>
+        </div>
+
+        <form th:action="@{/game/start}" method="post" class="start-panel">
+            <div class="player-entry" th:if="${playerProfile != null}">
+                <label>Compte actif</label>
+                <p><strong th:text="${playerProfile.playerName}">Brahim</strong></p>
+                <p><strong>Niveau joueur :</strong> <span th:text="${playerProfile.playerLevel}">1</span></p>
+                <p><strong>Score total des victoires :</strong> <span th:text="${playerProfile.totalScore}">0</span></p>
+                <p><strong>Parties gagnees :</strong> <span th:text="${playerProfile.completedGames}">0</span></p>
+            </div>
+
+            <div class="level-grid">
+                <article class="level-card" th:each="level : ${levels}">
+                    <span class="badge" th:text="${level.difficulty}">Facile</span>
+                    <h3 th:text="${level.name}">Mode Facile</h3>
+                    <p th:text="${level.description}">Description</p>
+                    <button type="submit" name="levelId" th:value="${level.id}">Generer une partie</button>
+                </article>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel">
+        <div class="panel-header">
+            <h2>Reprendre une partie</h2>
+            <p th:if="${databaseAvailable and !#strings.isEmpty(playerName)}">Seules les sauvegardes de <strong th:text="${playerName}">Brahim</strong> apparaissent ici.</p>
+            <p th:unless="${databaseAvailable}" class="warning">
+                Sauvegardes indisponibles.
+            </p>
+        </div>
+
+        <div class="saved-grid" th:if="${!#lists.isEmpty(savedGames)}">
+            <article class="save-card" th:each="save : ${savedGames}">
+                <h3 th:text="${save.playerName}">Nom joueur</h3>
+                <p th:if="${playerProfile != null}"><strong>Niveau joueur :</strong> <span th:text="${playerProfile.playerLevel}">1</span></p>
+                <p><strong>Niveau :</strong> <span th:text="${save.levelId}">1</span></p>
+                <p><strong>Mouvements :</strong> <span th:text="${save.moves}">0</span></p>
+                <p><strong>Score :</strong> <span th:text="${save.score}">1000</span></p>
+                <p><strong>Temps :</strong> <span th:text="${save.elapsedTimeLabel}">00:00</span></p>
+                <p><strong>Date :</strong> <span th:text="${save.savedAtLabel}">24/04/2026 13:00</span></p>
+                <a class="link-button" th:href="@{/game/load/{id}(id=${save.id})}">Charger</a>
+            </article>
+        </div>
+
+        <p th:if="${#lists.isEmpty(savedGames)}" class="empty-state">
+            Aucune sauvegarde pour ce joueur pour le moment.
+        </p>
+    </section>
+</main>
+</body>
+</html>

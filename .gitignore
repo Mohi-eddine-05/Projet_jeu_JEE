@@ -1,0 +1,10 @@
+target/
+*.class
+*.war
+cookies.txt
+
+.vscode/
+.idea/
+*.iml
+
+*.log

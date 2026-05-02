@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "name": "Niveau 1",
+    "difficulty": "Facile",
+    "description": "Remonte la voiture bleue pour ouvrir le couloir.",
+    "vehicles": [
+      { "id": "R", "label": "Voiture rouge", "imageName": "car-red.svg", "row": 2, "col": 0, "length": 2, "orientation": "HORIZONTAL", "target": true },
+      { "id": "B", "label": "Voiture bleue", "imageName": "car-blue.svg", "row": 1, "col": 2, "length": 2, "orientation": "VERTICAL", "target": false },
+      { "id": "C", "label": "Voiture cyan", "imageName": "car-cyan.svg", "row": 0, "col": 4, "length": 2, "orientation": "VERTICAL", "target": false },
+      { "id": "O", "label": "Voiture orange", "imageName": "car-orange.svg", "row": 4, "col": 0, "length": 3, "orientation": "HORIZONTAL", "target": false },
+      { "id": "Y", "label": "Voiture jaune", "imageName": "car-yellow.svg", "row": 5, "col": 3, "length": 2, "orientation": "HORIZONTAL", "target": false }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Niveau 2",
+    "difficulty": "Moyen",
+    "description": "Fais descendre la longue voiture bleue avant la fuite finale.",
+    "vehicles": [
+      { "id": "R", "label": "Voiture rouge", "imageName": "car-red.svg", "row": 2, "col": 1, "length": 2, "orientation": "HORIZONTAL", "target": true },
+      { "id": "B", "label": "Voiture bleue", "imageName": "car-blue.svg", "row": 0, "col": 3, "length": 3, "orientation": "VERTICAL", "target": false },
+      { "id": "C", "label": "Voiture cyan", "imageName": "car-cyan.svg", "row": 0, "col": 0, "length": 2, "orientation": "HORIZONTAL", "target": false },
+      { "id": "G", "label": "Voiture verte", "imageName": "car-green.svg", "row": 0, "col": 5, "length": 2, "orientation": "VERTICAL", "target": false },
+      { "id": "O", "label": "Voiture orange", "imageName": "car-orange.svg", "row": 4, "col": 0, "length": 3, "orientation": "HORIZONTAL", "target": false },
+      { "id": "Y", "label": "Voiture jaune", "imageName": "car-yellow.svg", "row": 5, "col": 4, "length": 2, "orientation": "HORIZONTAL", "target": false }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Niveau 3",
+    "difficulty": "Difficile",
+    "description": "Il faut d'abord remonter la bleue puis descendre la cyan pour liberer la route.",
+    "vehicles": [
+      { "id": "R", "label": "Voiture rouge", "imageName": "car-red.svg", "row": 2, "col": 0, "length": 2, "orientation": "HORIZONTAL", "target": true },
+      { "id": "B", "label": "Voiture bleue", "imageName": "car-blue.svg", "row": 1, "col": 2, "length": 2, "orientation": "VERTICAL", "target": false },
+      { "id": "C", "label": "Voiture cyan", "imageName": "car-cyan.svg", "row": 0, "col": 4, "length": 3, "orientation": "VERTICAL", "target": false },
+      { "id": "G", "label": "Voiture verte", "imageName": "car-green.svg", "row": 0, "col": 0, "length": 2, "orientation": "HORIZONTAL", "target": false },
+      { "id": "P", "label": "Voiture violette", "imageName": "car-purple.svg", "row": 3, "col": 3, "length": 2, "orientation": "VERTICAL", "target": false },
+      { "id": "O", "label": "Voiture orange", "imageName": "car-orange.svg", "row": 4, "col": 0, "length": 3, "orientation": "HORIZONTAL", "target": false },
+      { "id": "Y", "label": "Voiture jaune", "imageName": "car-yellow.svg", "row": 5, "col": 1, "length": 2, "orientation": "HORIZONTAL", "target": false }
+    ]
+  }
+]

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partie en cours</title>
+    <link rel="stylesheet" th:href="@{/resources/css/style.css(v=${resourceVersion})}">
+</head>
+<body class="page-game">
+<main class="layout game-layout">
+    <section class="game-sidebar">
+        <a class="back-link" th:href="@{/dashboard}">Retour au dashboard</a>
+
+        <div class="summary-card">
+            <p class="eyebrow">Partie en cours</p>
+            <h1 th:text="'Niveau ' + ${game.difficulty}">Niveau Moyen</h1>
+        </div>
+
+        <div class="stats-card">
+            <div>
+                <span class="stat-label">Joueur</span>
+                <strong th:text="${game.playerName}">Brahim</strong>
+            </div>
+            <div>
+                <span class="stat-label">Niveau joueur</span>
+                <strong th:text="${game.playerLevel}">1</strong>
+            </div>
+            <div>
+                <span class="stat-label">Progression</span>
+                <strong>Calculee selon le score des victoires</strong>
+            </div>
+            <div>
+                <span class="stat-label">Mouvements</span>
+                <strong th:text="${game.moves}">0</strong>
+            </div>
+            <div>
+                <span class="stat-label">Score</span>
+                <strong th:text="${game.score}">1000</strong>
+            </div>
+            <div>
+                <span class="stat-label">Temps</span>
+                <strong th:text="${game.elapsedTimeLabel}">00:00</strong>
+            </div>
+            <div>
+                <span class="stat-label">Sortie</span>
+                <strong>Ligne 3, a droite</strong>
+            </div>
+            <div class="mission-block">
+                <span class="stat-label">Mission</span>
+                <strong th:text="${game.objective}">Fais descendre la longue voiture bleue avant la fuite finale.</strong>
+            </div>
+        </div>
+
+        <div class="message success" th:if="${successMessage}" th:text="${successMessage}">Succes</div>
+        <div class="message error" th:if="${errorMessage}" th:text="${errorMessage}">Erreur</div>
+    </section>
+
+    <section class="board-section">
+        <div class="play-area">
+            <div class="board-shell">
+                <div class="board">
+                    <div class="exit-lane">SORTIE</div>
+
+                    <form th:each="vehicle : ${game.vehiclesOrdered}"
+                          th:action="@{/game/select}"
+                          method="post"
+                          class="vehicle-form"
+                          th:style="'--row:' + ${vehicle.row} + '; --col:' + ${vehicle.col} + '; --length:' + ${vehicle.length} + '; --vehicle-tone:' + ${vehicle.colorHex} + ';'">
+                        <input type="hidden" name="vehicleId" th:value="${vehicle.id}">
+                        <button class="vehicle vehicle-select"
+                                type="submit"
+                                th:classappend="(${vehicle.horizontal} ? ' horizontal' : ' vertical') + (${game.selectedVehicleId == vehicle.id} ? ' is-selected' : '')"
+                                th:disabled="${game.completed}">
+                            <img class="vehicle-art"
+                                 th:src="@{/resources/images/{file}(file=${vehicle.imageName},v=${resourceVersion})}"
+                                 th:alt="${vehicle.label}">
+                            <span class="vehicle-id-badge" th:text="${vehicle.id}">R</span>
+                            <span class="vehicle-axis-badge" th:text="${vehicle.horizontal} ? 'H' : 'V'">H</span>
+                            <span class="sr-only" th:text="'Selectionner ' + ${vehicle.label}">Selectionner un vehicule</span>
+                        </button>
+                    </form>
+
+                    <div class="victory-overlay" th:if="${game.completed}">
+                        <div class="victory-plaque">
+                            <p class="eyebrow">Partie terminee</p>
+                            <h2>Bravo <span th:text="${game.playerName}">Brahim</span> !</h2>
+                            <p>La voiture rouge a atteint la sortie.</p>
+                            <p>Niveau joueur actuel : <strong th:text="${game.playerLevel}">1</strong></p>
+                            <p>Score final : <strong th:text="${game.score}">1000</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-panel">
+                <h2>Commandes</h2>
+                <p th:if="${!game.completed}">Selectionne une voiture sur le plateau, puis clique sur une fleche pour la deplacer.</p>
+                <p th:if="${game.completed}">Le plateau est maintenant verrouille. Tu peux sauvegarder ou recommencer.</p>
+
+                <div class="keyboard-panel">
+                    <p class="selection-label">Vehicule selectionne</p>
+                    <strong th:text="${selectedVehicle != null ? selectedVehicle.label + ' (' + selectedVehicle.id + ')' : 'Aucun vehicule'}">Voiture rouge</strong>
+                    <p class="keyboard-hint" th:if="${selectedVehicle != null}">
+                        Clique sur une direction autorisee pour deplacer ce vehicule.
+                    </p>
+                </div>
+
+                <form class="arrow-controls" th:if="${selectedVehicle != null}" th:action="@{/game/move}" method="post">
+                    <input type="hidden" name="vehicleId" th:value="${selectedVehicle.id}">
+                    <div class="arrow-grid">
+                        <span></span>
+                        <button type="submit"
+                                name="direction"
+                                value="UP"
+                                class="arrow-button"
+                                th:disabled="${game.completed or !game.canMove(selectedVehicle, 'UP')}">
+                            &#8593;
+                        </button>
+                        <span></span>
+                        <button type="submit"
+                                name="direction"
+                                value="LEFT"
+                                class="arrow-button"
+                                th:disabled="${game.completed or !game.canMove(selectedVehicle, 'LEFT')}">
+                            &#8592;
+                        </button>
+                        <button type="submit"
+                                name="direction"
+                                value="DOWN"
+                                class="arrow-button"
+                                th:disabled="${game.completed or !game.canMove(selectedVehicle, 'DOWN')}">
+                            &#8595;
+                        </button>
+                        <button type="submit"
+                                name="direction"
+                                value="RIGHT"
+                                class="arrow-button"
+                                th:disabled="${game.completed or !game.canMove(selectedVehicle, 'RIGHT')}">
+                            &#8594;
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="action-bar">
+            <form class="save-form action-card" th:action="@{/game/save}" method="post">
+                <p class="save-caption">La sauvegarde sera enregistree directement pour <strong th:text="${game.playerName}">Brahim</strong>.</p>
+                <button type="submit">Sauvegarder la partie</button>
+            </form>
+
+            <form class="action-card" th:action="@{/game/reset}" method="post">
+                <button type="submit" class="secondary">Recommencer ce niveau</button>
+            </form>
+
+            <form class="action-card" th:action="@{/logout}" method="post">
+                <button type="submit" class="secondary">Se deconnecter</button>
+            </form>
+        </div>
+    </section>
+</main>
+</body>
+</html>

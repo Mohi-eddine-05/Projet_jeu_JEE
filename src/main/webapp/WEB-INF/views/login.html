@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Jeu Parking</title>
+    <link rel="stylesheet" th:href="@{/resources/css/style.css(v=${resourceVersion})}">
+</head>
+<body class="page-home">
+<main class="layout auth-layout">
+    <section class="hero auth-hero">
+        <div class="hero-copy">
+            <img class="logo" th:src="@{/resources/images/logo.svg(v=${resourceVersion})}" alt="Logo Jeu Parking">
+            <p class="eyebrow">Jeu Parking</p>
+            <h1>Connexion</h1>
+            <p class="lead">Connecte-toi pour reprendre tes parties.</p>
+            <div class="pill-row">
+                <span class="pill">Compte joueur</span>
+                <span class="pill">Sauvegardes</span>
+                <span class="pill">Progression</span>
+            </div>
+        </div>
+
+        <div class="auth-card">
+            <h2>Entrer</h2>
+            <p>Compte cree au premier acces.</p>
+
+            <div class="message error" th:if="${errorMessage}" th:text="${errorMessage}">Erreur</div>
+            <div class="message success" th:if="${successMessage}" th:text="${successMessage}">Succes</div>
+
+            <form th:action="@{/login}" method="post" class="auth-form">
+                <label for="playerName">Nom du joueur</label>
+                <input id="playerName"
+                       name="playerName"
+                       type="text"
+                       th:value="${playerName}"
+                       placeholder="Ex: Brahim"
+                       required>
+
+                <label for="password">Mot de passe</label>
+                <input id="password"
+                       name="password"
+                       type="password"
+                       placeholder="Ton mot de passe"
+                       required>
+
+                <button type="submit">Se connecter</button>
+            </form>
+        </div>
+    </section>
+</main>
+</body>
+</html>
